@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Топ 10 AI-Інструментів & Сайтів</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --card-glass: rgba(13, 17, 28, 0.45);
+            --border-glass: rgba(255, 255, 255, 0.03);
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            
+            /* Нова неонова палітра */
+            --neon-cyan: #06b6d4;
+            --neon-blue: #3b82f6;
+            --neon-purple: #d946ef;
+            --neon-green: #10b981;
+            --neon-amber: #f59e0b;
+            --neon-pink: #f43f5e;
+            
+            /* Градієнт для кнопок */
+            --btn-gradient: linear-gradient(135deg, #3b82f6 0%, #d946ef 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.1) 0px, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        /* Декоративна лінія над заголовком */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--btn-gradient);
+            border-radius: 10px;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.06em;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        .special-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            padding: 0.5rem 1.5rem;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 1.5rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.2rem 2rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        /* Ефект неонового індикатора зліва для кожної картки */
+        .card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 25%;
+            width: 3px;
+            height: 50%;
+            background: transparent;
+            border-radius: 0 4px 4px 0;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.08);
+            background: rgba(20, 26, 42, 0.6);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Активація бічних ліній при наведенні */
+        .card:hover::after {
+            background: var(--neon-blue);
+            height: 60%;
+            top: 20%;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* Кастомізація кольорів індикаторів для різноманітності */
+        .card:nth-child(3n+1):hover::after { background: var(--neon-cyan); box-shadow: 0 0 15px var(--neon-cyan); }
+        .card:nth-child(3n+2):hover::after { background: var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .badge.video { color: var(--neon-purple); }
+        .badge.image { color: var(--neon-amber); }
+        .badge.writing { color: var(--neon-green); }
+        .badge.audio { color: var(--neon-blue); }
+        .badge.marketing { color: var(--neon-cyan); }
+
+        /* Нові інформативні стилі для цін */
+        .price-container {
+            display: flex;
+            gap: 0.3rem;
+            align-items: center;
+        }
+
+        .price-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            letter-spacing: 0.02em;
+        }
+
+        .price-tag.free {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--neon-green);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .price-tag.paid {
+            background: rgba(244, 63, 94, 0.1);
+            color: var(--neon-pink);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+        }
+
+        .card-body h2 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.02em;
+        }
+
+        .card-body p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 2.2rem;
+            min-height: 72px;
+            font-weight: 400;
+        }
+
+        .card-footer {
+            width: 100%;
+        }
+
+        .btn-visit {
+            display: flex;
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-visit svg {
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-visit:hover {
+            background: #fff;
+            color: #07090e;
+            border-color: #fff;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-visit:hover svg {
+            transform: translateX(3px);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 2.5rem;
+        }
+
+        footer strong {
+            color: var(--text-main);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 768px) {
+            body { padding: 3rem 1.2rem; }
+            header h1 { font-size: 2.3rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Топ 10 AI-Інструментів & Сайтів</h1>
+            <p>Created by Charli_Bellucci</p>
+            <div class="special-badge">Спеціально для медіа-партнерів та монтажерів відео</div>
+        </header>
+
+        <div class="grid">
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge video">Відео</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                            <span class="price-tag paid">Платно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Lordicon</h2>
+                        <p>Відмінно підходить для безкоштовних анімованих іконок, щоб використовувати їх у своїх відеороликах.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://lordicon.com/" target="_blank" class="btn-visit">
+                        Перейти на Lordicon
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge image">Зображення</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                            <span class="price-tag paid">Платно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Leonardo AI</h2>
+                        <p>Цей штучний інтелект дозволяє створювати будь-які вражаючі зображення із прописаного тексту.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://leonardo.ai/" target="_blank" class="btn-visit">
+                        Перейти на Leonardo AI
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge writing">Письмо</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                            <span class="price-tag paid">Платно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>DeepL Translator</h2>
+                        <p>Найкращий та найточніший перекладач у світі на основі прогресивного штучного інтелекту.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://www.deepl.com/en/translator" target="_blank" class="btn-visit">
+                        Перейти на DeepL
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge audio">Аудіо</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Adobe Podcast Enhance</h2>
+                        <p>Ідеально підходить для швидкої, студійної та якісної обробки голосу для розмовних відео.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://podcast.adobe.com/enhance" target="_blank" class="btn-visit">
+                        Перейти на Adobe Podcast
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge audio">Аудіо</span>
+                            <span class="badge video">Відео</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                            <span class="price-tag paid">Платно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>ElevenLabs</h2>
+                        <p>Прекрасний штучний інтелект, який дозволяє генерувати дикторський голос із тексту, а також клонувати ваш голос.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://elevenlabs.io/" target="_blank" class="btn-visit">
+                        Перейти на ElevenLabs
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge video">Відео</span>
+                            <span class="badge marketing">Маркетинг</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                            <span class="price-tag paid">Платно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Loom</h2>
+                        <p>Дозволяє записувати якісний скрінкаст екрана та камери з корисними функціями штучного інтелекту.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://www.loom.com/" target="_blank" class="btn-visit">
+                        Перейти на Loom
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge video">Відео</span>
+                            <span class="badge audio">Аудіо</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Riverside Transcription</h2>
+                        <p>Штучний інтелект, який робить точну транскрибацію відео: миттєво перетворює ваше відео в текстовий документ.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://riverside.fm/transcription" target="_blank" class="btn-visit">
+                        Перейти на Riverside
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge writing">Письмо</span>
+                            <span class="badge marketing">Маркетинг</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Namelix</h2>
+                        <p>Відмінний інструмент штучного інтелекту для генерації назв брендів, неймінгу та концептів логотипів.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://namelix.com/" target="_blank" class="btn-visit">
+                        Перейти на Namelix
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge marketing">Маркетинг</span>
+                            <span class="badge writing">Письмо</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                            <span class="price-tag paid">Платно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Bitly</h2>
+                        <p>Прекрасно перетворює довгі посилання на короткі, плюс дозволяє налаштовувати глибокі лінки для додатків.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://app.bitly.com/" target="_blank" class="btn-visit">
+                        Перейти на Bitly
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="tags-container">
+                            <span class="badge marketing">Маркетинг</span>
+                            <span class="badge video">Відео</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="price-tag free">Безкоштовно</span>
+                            <span class="price-tag paid">Платно</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h2>Sort Tiktok</h2>
+                        <p>Аналізує найкращі відео на акаунті в ТікТок. Супер-інструмент для аналізу конкурентів та пошуку ідей.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://sort-tiktok.com/" target="_blank" class="btn-visit">
+                        Перейти на Sort Tiktok
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>Сайт створено та розроблено <strong>Charli_Bellucci // UA ONLINE 04</strong></p>
+        </footer>
+    </div>
+
+</body>
+</html>
